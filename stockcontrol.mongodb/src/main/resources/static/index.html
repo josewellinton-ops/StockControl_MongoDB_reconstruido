@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jonnatas Motos | Controle de Estoque</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script>
+        fetch("/api/auth/status")
+            .then(resposta => {
+                if (!resposta.ok) {
+                    window.location.replace("/login.html");
+                }
+            })
+            .catch(() => {
+                window.location.replace("/login.html");
+            });
+    </script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">JM</div>
+
+            <div>
+                <h2>JONNATAS <span>MOTOS</span></h2>
+                <small>CONTROLE DE ESTOQUE</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU PRINCIPAL</div>
+
+        <nav>
+
+            <button class="menu-item active" data-page="dashboard">
+                <span>▦</span> Painel inicial
+            </button>
+
+            <button class="menu-item" data-page="produtos">
+                <span>▣</span> Produtos
+            </button>
+
+            <button class="menu-item" data-page="movimentacoes">
+                <span>⇄</span> Movimentações
+            </button>
+
+            <button class="menu-item" data-page="historico">
+                <span>◷</span> Histórico
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="status-dot"></div>
+
+            <div>
+                <strong>Sistema online</strong>
+                <small>StockControl</small>
+            </div>
+
+            <button type="button"
+                    class="btn-danger"
+                    onclick="sairDoSistema()">
+                Sair
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">
+                    JONNATAS MOTOS /
+                    <span id="page-breadcrumb">PAINEL</span>
+                </span>
+
+                <h1 id="page-title">Painel inicial</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-indicator">
+                    ● Sistema conectado
+                </span>
+
+                <div class="user-avatar">JM</div>
+            </div>
+
+        </header>
+
+
+        <section class="page active" id="dashboard">
+
+            <div class="welcome">
+
+                <div>
+                    <span class="eyebrow">
+                        BEM-VINDO AO STOCKCONTROL
+                    </span>
+
+                    <h2>
+                        Controle seu estoque.<br>
+                        <span>Domine a pista.</span>
+                    </h2>
+
+                    <p>
+                        Gerencie os produtos e movimentações da Jonnatas Motos.
+                    </p>
+                </div>
+
+                <div class="welcome-mark">JM</div>
+
+            </div>
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Visão geral</h3>
+                    <p>Acompanhe os números do seu estoque.</p>
+                </div>
+
+                <button class="btn-secondary"
+                        onclick="carregarDados()">
+                    ↻ Atualizar dados
+                </button>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total de produtos</span>
+                        <span class="stat-icon orange">▣</span>
+                    </div>
+
+                    <strong id="total-produtos">0</strong>
+
+                    <small>Produtos cadastrados</small>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Itens em estoque</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+
+                    <strong id="total-itens">0</strong>
+
+                    <small>Unidades disponíveis</small>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Estoque baixo</span>
+                        <span class="stat-icon red">⚠</span>
+                    </div>
+
+                    <strong id="total-baixo">0</strong>
+
+                    <small>Produtos precisam de atenção</small>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Movimentações</span>
+                        <span class="stat-icon green">⇄</span>
+                    </div>
+
+                    <strong id="total-movimentacoes">0</strong>
+
+                    <small>Registros realizados</small>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-columns">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Estoque baixo</h3>
+                            <p>Produtos que atingiram o limite mínimo.</p>
+                        </div>
+
+                        <button class="text-button"
+                                onclick="abrirPagina('produtos')">
+                            Ver produtos →
+                        </button>
+
+                    </div>
+
+                    <div id="dashboard-baixo" class="empty-state">
+                        Carregando informações...
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Últimas movimentações</h3>
+                            <p>Entradas e saídas recentes.</p>
+                        </div>
+
+                        <button class="text-button"
+                                onclick="abrirPagina('historico')">
+                            Ver histórico →
+                        </button>
+
+                    </div>
+
+                    <div id="dashboard-historico" class="empty-state">
+                        Carregando informações...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="page" id="produtos">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Produtos cadastrados</h3>
+                    <p>Gerencie as peças e acessórios da loja.</p>
+                </div>
+
+                <button class="btn-primary"
+                        onclick="abrirFormulario()">
+                    + Novo produto
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="search-area">
+
+                    <input type="text"
+                           id="pesquisa-produto"
+                           placeholder="Pesquisar por código, nome ou marca..."
+                           oninput="renderizarProdutos()">
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>CÓDIGO</th>
+                            <th>PRODUTO</th>
+                            <th>CATEGORIA</th>
+                            <th>PREÇO DE VENDA</th>
+                            <th>QUANTIDADE</th>
+                            <th>STATUS</th>
+                            <th>AÇÕES</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="tabela-produtos">
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                Carregando produtos...
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="page" id="movimentacoes">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Movimentação de estoque</h3>
+                    <p>Registre entradas e saídas de produtos.</p>
+                </div>
+
+            </div>
+
+            <div class="movement-grid">
+
+                <div class="panel movement-panel">
+
+                    <div class="movement-symbol entrada">↓</div>
+
+                    <h3>Entrada de produtos</h3>
+
+                    <p>Adicione unidades ao estoque da loja.</p>
+
+                    <form id="form-entrada">
+
+                        <label>Código do produto</label>
+
+                        <select id="entrada-codigo" required>
+
+                            <option value="">
+                                Selecione um produto
+                            </option>
+
+                        </select>
+
+                        <label>Quantidade de entrada</label>
+
+                        <input type="number"
+                               id="entrada-quantidade"
+                               min="1"
+                               required>
+
+                        <button class="btn-primary full" type="submit">
+                            Registrar entrada
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="panel movement-panel">
+
+                    <div class="movement-symbol saida">↑</div>
+
+                    <h3>Saída de produtos</h3>
+
+                    <p>Registre a retirada de unidades do estoque.</p>
+
+                    <form id="form-saida">
+
+                        <label>Código do produto</label>
+
+                        <select id="saida-codigo" required>
+
+                            <option value="">
+                                Selecione um produto
+                            </option>
+
+                        </select>
+
+                        <label>Quantidade de saída</label>
+
+                        <input type="number"
+                               id="saida-quantidade"
+                               min="1"
+                               required>
+
+                        <button class="btn-danger full" type="submit">
+                            Registrar saída
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="page" id="historico">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Histórico de movimentações</h3>
+
+                    <p>
+                        Consulte todas as entradas e saídas registradas.
+                    </p>
+                </div>
+
+                <div class="history-actions">
+
+                    <button class="btn-secondary"
+                            onclick="carregarHistorico()">
+                        ↻ Atualizar
+                    </button>
+
+                    <button class="btn-danger"
+                            onclick="excluirHistorico()">
+                        Excluir histórico
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>IDENTIFICAÇÃO</th>
+                            <th>CÓDIGO DO PRODUTO</th>
+                            <th>TIPO</th>
+                            <th>QUANTIDADE</th>
+                            <th>DATA E HORA</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="tabela-historico">
+
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Carregando histórico...
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            <span>JONNATAS MOTOS © 2026</span>
+
+            <span>
+                STOCKCONTROL · SISTEMA DE GERENCIAMENTO
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<div class="modal" id="modal-produto">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">CADASTRO DE ESTOQUE</span>
+                <h2 id="modal-titulo">Novo produto</h2>
+            </div>
+
+            <button class="close-modal"
+                    onclick="fecharFormulario()">
+                ×
+            </button>
+
+        </div>
+
+        <form id="form-produto">
+
+            <label>Código do produto *</label>
+
+            <input type="text"
+                   id="produto-codigo"
+                   required>
+
+            <label>Nome do produto *</label>
+
+            <input type="text"
+                   id="produto-nome"
+                   required>
+
+            <div class="form-row">
+
+                <div>
+                    <label>Marca</label>
+
+                    <input type="text"
+                           id="produto-marca">
+                </div>
+
+                <div>
+                    <label>Categoria</label>
+
+                    <input type="text"
+                           id="produto-categoria">
+                </div>
+
+            </div>
+
+            <label>Descrição</label>
+
+            <textarea id="produto-descricao"
+                      rows="2"></textarea>
+
+            <div class="form-row">
+
+                <div>
+                    <label>Preço de compra *</label>
+
+                    <input type="number"
+                           id="produto-compra"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div>
+                    <label>Preço de venda *</label>
+
+                    <input type="number"
+                           id="produto-venda"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div>
+                    <label>Quantidade *</label>
+
+                    <input type="number"
+                           id="produto-quantidade"
+                           min="0"
+                           required>
+                </div>
+
+                <div>
+                    <label>Estoque mínimo *</label>
+
+                    <input type="number"
+                           id="produto-minimo"
+                           min="0"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="btn-secondary"
+                        onclick="fecharFormulario()">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                        class="btn-primary">
+                    Salvar produto
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div id="mensagem" class="toast"></div>
+
+<script src="/script.js"></script>
+
+</body>
+</html>

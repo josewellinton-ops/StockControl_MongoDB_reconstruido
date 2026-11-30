@@ -1,0 +1,11 @@
+STOCKCONTROL - VERSAO RECONSTRUIDA PARA MONGODB
+
+O que foi adaptado:
+- dependencia Spring Data MongoDB adicionada; RocksDB JNI e Gson removidos;
+- application.properties aponta para mongodb://localhost:27017/stockcontrol;
+- Produto e Movimentacao mapeados para as colecoes produtos e movimentacoes;
+- repositorios reescritos usando MongoTemplate;
+- chamadas/assinaturas que dependiam de RocksDBException removidas;
+- interface web, autenticacao, controllers e servicos originais foram preservados
+  sempre que possivel.
+

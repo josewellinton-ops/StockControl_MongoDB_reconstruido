@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | StockControl</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #111111;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 35px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 14px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo h1 {
+            color: #ff7900;
+            font-size: 30px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .login-logo p {
+            color: #aaa;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .login-titulo {
+            color: #fff;
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .login-form label {
+            display: block;
+            color: #ddd;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            background: #292929;
+            border: 1px solid #444;
+            border-radius: 7px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .login-form input:focus {
+            border-color: #ff7900;
+        }
+
+        .login-form button {
+            width: 100%;
+            padding: 14px;
+            background: #ff7900;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-form button:hover {
+            background: #e66d00;
+        }
+
+        .login-form button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #erro-login {
+            color: #ff5555;
+            text-align: center;
+            font-size: 14px;
+            min-height: 18px;
+            margin-bottom: 15px;
+        }
+
+        .login-footer {
+            color: #777;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="login-container">
+
+    <div class="login-logo">
+        <h1>JONNATAS MOTOS</h1>
+        <p>StockControl - Controle de Estoque</p>
+    </div>
+
+    <h2 class="login-titulo">Acesse sua conta</h2>
+
+    <form id="form-login" class="login-form">
+
+        <label for="usuario">Usuário</label>
+
+        <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Digite seu usuário"
+                autocomplete="username"
+                required
+        >
+
+        <label for="senha">Senha</label>
+
+        <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+        >
+
+        <p id="erro-login" role="alert"></p>
+
+        <button type="submit">Entrar</button>
+
+    </form>
+
+    <div class="login-footer">
+        Sistema de gerenciamento de estoque
+    </div>
+
+</main>
+
+<script src="/login.js"></script>
+
+</body>
+</html>
